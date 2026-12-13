@@ -40,6 +40,7 @@ in
         mangohud
         pavucontrol
         firefox
+        steam
       ];
     };
 

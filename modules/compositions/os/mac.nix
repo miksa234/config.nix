@@ -11,6 +11,7 @@ in
         modules.homebrew
         modules.packages
         modules.defaults
+        modules.launchd
         modules.rift
         modules.nix-settings
         modules.home-manager
