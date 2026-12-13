@@ -25,6 +25,7 @@
       luajitPackages.luacheck
       nixfmt
       prettier
+      eslint
       stylua
       nodejs
       pnpm

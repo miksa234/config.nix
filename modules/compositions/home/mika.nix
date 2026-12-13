@@ -37,7 +37,6 @@ in
     ]
     ++ lib.optionals hostPlatform.isDarwin [
       modules.packages-darwin
-      modules.launchd-services
       modules.dmenu-mac
     ];
   };
