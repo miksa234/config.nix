@@ -11,7 +11,6 @@ in
         modules.homebrew
         modules.packages
         modules.defaults
-        #modules.aerospace
         modules.rift
         modules.nix-settings
         modules.home-manager
