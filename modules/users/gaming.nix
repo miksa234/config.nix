@@ -29,14 +29,6 @@ in
   };
 
   dendritic.modules.home.gaming = { lib, pkgs, ... }: {
-    imports = [
-      modules.home.noctalia
-      modules.home.niri
-      modules.home.ghostty
-      modules.home.dmenu-niri
-      modules.home.theme
-    ];
-
     home = {
       username = "gaming";
       homeDirectory = "/home/gaming";

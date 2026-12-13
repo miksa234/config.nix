@@ -43,18 +43,22 @@ in
     ) configurations.home;
   };
 
-  config.perSystem = { system, ... }: {
-    checks =
-      (lib.mapAttrs' (
-        name: _:
-        lib.nameValuePair "nixos-${name}"
-          config.flake.nixosConfigurations.${name}.config.system.build.toplevel
-      ) (lib.filterAttrs (_: target: target.system == system) configurations.nixos))
-      // (lib.mapAttrs' (
-        name: _: lib.nameValuePair "home-${name}" config.flake.homeConfigurations.${name}.activationPackage
-      ) (lib.filterAttrs (_: target: target.system == system) configurations.home))
-      // (lib.mapAttrs' (
-        name: _: lib.nameValuePair "darwin-${name}" config.flake.darwinConfigurations.${name}.system
-      ) (lib.filterAttrs (_: target: target.system == system) configurations.darwin));
-  };
+  config.perSystem =
+    { system, ... }:
+    let
+      forThisSystem = lib.filterAttrs (_: target: target.system == system);
+      inherit (config.flake) nixosConfigurations darwinConfigurations homeConfigurations;
+    in
+    {
+      checks =
+        lib.mapAttrs' (
+          name: _: lib.nameValuePair "nixos-${name}" nixosConfigurations.${name}.config.system.build.toplevel
+        ) (forThisSystem configurations.nixos)
+        // lib.mapAttrs' (name: _: lib.nameValuePair "darwin-${name}" darwinConfigurations.${name}.system) (
+          forThisSystem configurations.darwin
+        )
+        // lib.mapAttrs' (
+          name: _: lib.nameValuePair "home-${name}" homeConfigurations.${name}.activationPackage
+        ) (forThisSystem configurations.home);
+    };
 }

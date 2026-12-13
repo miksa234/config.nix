@@ -59,6 +59,6 @@ in
       extraGroups = [ "wheel" ];
       shell = pkgs.zsh;
     };
-    home-manager.users.r2d2.imports = [ modules.home.r2d2-profile ];
+    home-manager.users.r2d2.imports = [ modules.home.r2d2 ];
   };
 }
