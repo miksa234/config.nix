@@ -37,7 +37,8 @@
     yazi.url = "github:sxyazi/yazi";
     dmenu-wl.url = "github:miksa234/dmenu-wl";
     rift.url = "github:miksa234/rift-flake";
-    dotfiles = {
+    opencode.url = "github:anomalyco/opencode/dev";
+    config = {
       url = "github:miksa234/config";
       flake = false;
     };

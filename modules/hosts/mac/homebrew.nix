@@ -11,8 +11,11 @@
           "cocoapods"
           "fastlane"
           "watchman"
+          "xcodes"
         ];
-        casks = [ ];
+        casks = [
+          "spotify"
+        ];
         onActivation = {
           autoUpdate = true;
           upgrade = true;

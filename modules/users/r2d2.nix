@@ -13,7 +13,7 @@ in
     }:
     let
       link = config.lib.file.mkOutOfStoreSymlink;
-      dots = inputs.dotfiles;
+      dots = inputs.config;
       nvim = inputs.neovim-config;
       dirs = builtins.filter (dir: dir != "systemd") (
         builtins.attrNames (builtins.readDir "${dots}/config")

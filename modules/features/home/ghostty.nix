@@ -14,8 +14,8 @@
 
       xdg.configFile."ghostty/config.ghostty" = {
         text = ''
-          font-family = Terminus (TTF)
-          font-size = 15
+          font-family = ${if isDarwin then "SF Mono Terminal" else "Terminus (TTF)"}
+          font-size = ${if isDarwin then "15" else "15"}
           font-style-italic = false
           font-style-bold-italic = false
 

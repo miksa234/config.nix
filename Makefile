@@ -18,16 +18,16 @@ hm:
 	home-manager switch -b backup --flake ./#$(USER) --show-trace
 
 os:
-	sudo nixos-rebuild switch --flake ./#$(HOSTNAME) --show-trace
+	nixos-rebuild switch --flake ./#$(HOSTNAME) --show-trace --sudo
 
 os_rollback:
-	sudo nixos-rebuild switch --flake --rollback
+	nixos-rebuild switch --flake --rollback --sudo
 
 vm:
-	sudo nixos-build build-vm --flake .#$(HOST) --show-trace
+	nixos-build build-vm --flake .#$(HOST) --show-trace --sudo
 
 darwin:
-	sudo darwin-rebuild switch --flake ./#$(HOSTNAME) --show-trace --option accept-flake-config true
+	darwin-rebuild switch --flake ./#mac --show-trace --sudo
 
 darwin_rollback:
-	sudo darwin-rebuild switch --flake --rollback
+	darwin-rebuild switch --flake --rollback --sudo

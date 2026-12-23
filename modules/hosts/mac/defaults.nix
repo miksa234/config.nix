@@ -18,7 +18,6 @@
           DSDontWriteUSBStores = true;
         };
         "com.apple.symbolichotkeys" = {
-          "64".enabled = false;
           "65".enabled = false;
           "238" = {
             enabled = true;
@@ -136,15 +135,23 @@
 
     system.keyboard = {
       enableKeyMapping = true;
-      swapLeftCtrlAndFn = true;
       nonUS.remapTilde = true;
-      userKeyMapping = [
-        {
-          HIDKeyboardModifierMappingSrc = 30064771172;
-          HIDKeyboardModifierMappingDst = 30064771125;
-        }
-      ];
     };
 
+    home-manager.users.mika.targets.darwin.currentHostDefaults.NSGlobalDomain."com.apple.keyboard.modifiermapping.0-0-0" =
+      let
+        leftControl = 30064771296;
+        fn = 1095216660483;
+        globe = 280379760050179;
+        remap = src: dst: {
+          HIDKeyboardModifierMappingSrc = src;
+          HIDKeyboardModifierMappingDst = dst;
+        };
+      in
+      [
+        (remap leftControl fn)
+        (remap fn leftControl)
+        (remap globe leftControl)
+      ];
   };
 }

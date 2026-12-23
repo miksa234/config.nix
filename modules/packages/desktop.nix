@@ -125,7 +125,6 @@
       with pkgs;
       [
         mpv
-        spotify
         inkscape
         imagemagick
         ghostscript
@@ -134,6 +133,7 @@
         transmission_4
       ]
       ++ lib.optionals (!pkgs.stdenv.hostPlatform.isDarwin) [
+        spotify
         vlc
         sxiv
         gimp
@@ -154,7 +154,7 @@
   dendritic.modules.home.packages-communication = { pkgs, ... }: {
     home.packages = with pkgs; [
       discord
-      telegram-desktop
+      #telegram-desktop
     ];
   };
 
@@ -171,11 +171,12 @@
         atool
         odt2txt
         djvulibre
-        ueberzugpp
+        #ueberzugpp
         _7zz-rar
         obsidian
       ]
       ++ lib.optionals (!pkgs.stdenv.hostPlatform.isDarwin) [
+        teams-for-linux
         nautilus
         gnome-epub-thumbnailer
         zathura
