@@ -10,11 +10,16 @@
     }:
     let
       link = config.lib.file.mkOutOfStoreSymlink;
-      dots = inputs.dotfiles;
+      dots = inputs.config;
       nvim = inputs.neovim-config;
-      dirs = builtins.filter (dir: !(builtins.elem dir [ "systemd" "nix" "yazi" ])) (
-        builtins.attrNames (builtins.readDir "${dots}/config")
-      );
+      dirs = builtins.filter (
+        dir:
+        !(builtins.elem dir [
+          "systemd"
+          "nix"
+          "yazi"
+        ])
+      ) (builtins.attrNames (builtins.readDir "${dots}/config"));
     in
     {
       home = {

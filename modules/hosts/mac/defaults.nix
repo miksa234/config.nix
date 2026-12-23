@@ -18,7 +18,6 @@
           DSDontWriteUSBStores = true;
         };
         "com.apple.symbolichotkeys" = {
-          "64".enabled = false;
           "65".enabled = false;
           "238" = {
             enabled = true;
@@ -136,7 +135,6 @@
 
     system.keyboard = {
       enableKeyMapping = true;
-      swapLeftCtrlAndFn = true;
       nonUS.remapTilde = true;
       userKeyMapping = [
         {

@@ -10,7 +10,7 @@ let
     }:
     let
       isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
-      dots = inputs.dotfiles;
+      dots = inputs.config;
       nvim = inputs.neovim-config;
     in
     {

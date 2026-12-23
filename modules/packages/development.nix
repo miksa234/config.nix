@@ -1,7 +1,8 @@
 { ... }:
 {
-  dendritic.modules.home.packages-development = { pkgs, ... }: {
+  dendritic.modules.home.packages-development = { pkgs, inputs, ... }: {
     home.packages = with pkgs; [
+      inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.opencode
       gh
       zig
       tree-sitter
@@ -39,6 +40,9 @@
       ruby
       php
       julia-bin
+      databricks-cli
+      azure-cli
+      bun
       (python3.withPackages (ps: with ps; [
         pip
         black

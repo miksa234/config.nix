@@ -176,6 +176,7 @@
         obsidian
       ]
       ++ lib.optionals (!pkgs.stdenv.hostPlatform.isDarwin) [
+        teams-for-linux
         nautilus
         gnome-epub-thumbnailer
         zathura
